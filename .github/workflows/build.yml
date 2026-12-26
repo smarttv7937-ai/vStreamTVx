@@ -8,6 +8,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: unzip -q StreamTV-adblock.zip
+      - name: Make APK smaller
+        run: |
+          f=StreamTV/app/build.gradle.kts
+          sed -i 's/"armeabi-v7a", "arm64-v8a"/"armeabi-v7a"/' $f
+          echo 'android { packaging { jniLibs { useLegacyPackaging = true } } }' >> $f
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
